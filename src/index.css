@@ -36,7 +36,6 @@
 
     --radius: 0.75rem;
 
-    /* Custom tokens */
     --navy: 215 50% 12%;
     --navy-light: 215 40% 18%;
     --teal: 195 80% 36%;
@@ -44,12 +43,15 @@
     --teal-glow: 195 90% 55%;
     --gold: 40 90% 55%;
     --surface-glass: 0 0% 100%;
+    --warm: 30 30% 96%;
 
     --gradient-hero: linear-gradient(135deg, hsl(215 50% 12%) 0%, hsl(215 40% 18%) 40%, hsl(195 60% 22%) 100%);
     --gradient-teal: linear-gradient(135deg, hsl(195 80% 36%), hsl(195 90% 55%));
+    --gradient-gold: linear-gradient(135deg, hsl(40 90% 55%), hsl(35 85% 45%));
     --gradient-card: linear-gradient(180deg, hsl(0 0% 100% / 0.9), hsl(0 0% 100% / 0.7));
     --shadow-card: 0 4px 30px hsl(195 80% 36% / 0.08);
     --shadow-elevated: 0 20px 60px hsl(215 50% 12% / 0.15);
+    --shadow-glow: 0 0 40px hsl(195 80% 36% / 0.2);
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -85,11 +87,21 @@
     background: var(--gradient-teal);
   }
 
+  .gradient-gold {
+    background: var(--gradient-gold);
+  }
+
   .glass-card {
     background: hsl(var(--surface-glass) / 0.8);
     backdrop-filter: blur(20px);
     border: 1px solid hsl(var(--border));
     box-shadow: var(--shadow-card);
+  }
+
+  .glass-dark {
+    background: hsl(var(--navy) / 0.6);
+    backdrop-filter: blur(24px);
+    border: 1px solid hsl(var(--teal) / 0.15);
   }
 
   .text-gradient {
@@ -99,7 +111,29 @@
     background-clip: text;
   }
 
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
   .shadow-elevated {
     box-shadow: var(--shadow-elevated);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .bg-warm {
+    background-color: hsl(var(--warm));
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 }
