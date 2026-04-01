@@ -61,6 +61,7 @@ export default {
           glow: "hsl(var(--teal-glow))",
         },
         gold: "hsl(var(--gold))",
+        warm: "hsl(var(--warm))",
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
