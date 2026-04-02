@@ -1,89 +1,205 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Award, BookOpen, Search, Cog, Users, Monitor, ArrowRight, Check, AlertCircle, Loader } from "lucide-react";
+import { Award, BookOpen, Search, Cog, Users, Monitor, ArrowRight, Check } from "lucide-react";
+import aboutImage from "@/assets/formacao-operadores.png";
+import heroBg1 from "@/assets/certificacao de operadores.png";
+import heroBg2 from "@/assets/consultoria ambiental.png";
+import heroBg3 from "@/assets/normas iso.png";
+import certificacaoMaquinasImage from "@/assets/cert-maquinas.png";
+import formacaocorporativaImage from "@/assets/formacao corporativa.png";
+
 
 const services = [
-  { icon: Award, title: "Certificação de Empresas", desc: "Ajudamos as empresas no processo de implementação dos padrões internacionais de gestão, de modo a conquistarem a certificação.", color: "from-teal to-teal-glow" },
-  { icon: BookOpen, title: "Formação Corporativa", desc: "Dotamos os formandos com habilidades e conhecimentos para melhorar o desempenho empresarial em um ambiente colaborativo.", color: "from-teal-light to-teal" },
-  { icon: Search, title: "Auditoria Interna", desc: "Fazemos avaliação sistemática e independente de processos para melhorar a eficiência e eficácia da empresa.", color: "from-teal-glow to-teal-light" },
-  { icon: Cog, title: "Certificação de Máquinas", desc: "Verificação de conformidade com padrões de segurança e desempenho para garantir a qualidade das máquinas e equipamentos.", color: "from-teal to-teal-glow" },
-  { icon: Users, title: "Certificação de Operadores", desc: "Dotamos os operadores com habilidades e competências para operação segura e eficiente das máquinas e equipamentos.", color: "from-teal-light to-teal" },
-  { icon: Monitor, title: "Consultoria Informática", desc: "Assessoria em tecnologia da informação para melhorar o desempenho empresarial, reduzindo custos e optimizando processos.", color: "from-teal-glow to-teal-light" }
+  {
+    id: "iso",
+    icon: Award,
+    title: "Implementação de Normas ISO",
+    description: "Implementamos normas internacionais de gestão para preparar sua empresa para certificações e concorrência de alto nível.",
+    items: [
+      "Gestão da Qualidade (ISO 9001-2015)",
+      "Gestão Ambiental (ISO 14001-2015)",
+      "Gestão de Segurança Alimentar (ISO 22000-2018)",
+      "Segurança Rodoviária (ISO 39001-2012)",
+    ],
+    image: heroBg3,
+  },
+  {
+    id: "consultoria-ambiental",
+    icon: Search,
+    title: "Consultoria Ambiental",
+    description: "Nossa equipe de especialistas oferece soluções ambientais integradas, personalizadas para atender à realidade do seu setor, garantindo conformidade ambiental enquanto otimiza recursos e fortalece sua imagem no mercado.",
+    items: [
+      "Licenciamento Ambiental: LP, LI e LO",
+      "Estudos e Relatórios de Impacto Ambiental (EIA/RIMA, PCA, RCA)",
+      "Gestão de Resíduos Sólidos (PGRS)",
+      "Auditoria e Conformidade Legal",
+    ],
+    image: heroBg2,
+  },
+  {
+    id: "formacao-corporativa",
+    icon: BookOpen,
+    title: "Formação Corporativa",
+    description: "Oferecemos treinamentos corporativos que aprimoram o conhecimento e as habilidades de colaboradores e líderes.",
+    items: [
+      "Gestão de Projetos",
+      "Operação de Máquinas e Equipamentos",
+      "Sistemas de Gestão da Qualidade e Segurança",
+      "Saúde e Segurança Ocupacional",
+    ],
+    image: formacaocorporativaImage,
+  },
+  {
+    id: "certificacao-operadores",
+    icon: Users,
+    title: "Certificação de Operadores",
+    description: "Certificamos operadores por meio de testes teóricos e práticos, alinhados à ILO R164 e NR-12.",
+    items: [
+      "Avaliação técnica e operacional",
+      "Conhecimento dos componentes da máquina",
+      "Uso correto de EPIs e EPCs",
+      "Ação em situações de emergência",
+    ],
+    image: heroBg1,
+  },
+  {
+    id: "formacao-operadores",
+    icon: Monitor,
+    title: "Formação de Operadores",
+    description: "Preparação prática e teórica para operadores atuarem de forma segura e eficiente em máquinas e equipamentos.",
+    items: [
+      "Treinamento teórico e prático",
+      "Preenchimento de check-lists",
+      "Segurança operacional",
+      "Práticas de manutenção básica",
+    ],
+    image: aboutImage,
+  },
+  {
+    id: "certificacao-maquinas",
+    icon: Cog,
+    title: "Certificação de Máquinas e Equipamentos",
+    description: "Garantimos conformidade funcional e normas de saúde, segurança e meio ambiente para máquinas e equipamentos.",
+    items: [
+      "Verificação de integridade funcional",
+      "Conformidade de segurança",
+      "Requisitos ambientais",
+      "Relatórios de conformidade",
+    ],
+    image: certificacaoMaquinasImage,
+  },
 ];
 
 const ServicesSection = () => {
-  const [certificateCode, setCertificateCode] = useState("");
-  const [verificationStatus, setVerificationStatus] = useState(null);
-  const [isLoading, setIsLoading] = useState(false);
-  const [certificateData, setCertificateData] = useState(null);
-
-  const handleVerifyCertificate = async () => {
-    if (!certificateCode.trim()) return;
-    setIsLoading(true);
-    setVerificationStatus(null);
-    try {
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      if (certificateCode.length >= 8 && /^[A-Z0-9]+$/.test(certificateCode)) {
-        setVerificationStatus("valid");
-        setCertificateData({ code: certificateCode, company: "Empresa Certificada XYZ", certification: "ISO 9001:2015", issueDate: "15/03/2024", expiryDate: "15/03/2027", status: "Ativo" });
-      } else {
-        setVerificationStatus("invalid");
-        setCertificateData(null);
-      }
-    } catch (error) {
-      setVerificationStatus("error");
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  const defaultServiceIndex = services.findIndex((service) => service.id === "certificacao-maquinas");
+  const [activeIndex, setActiveIndex] = useState(defaultServiceIndex >= 0 ? defaultServiceIndex : 0);
+  const [imageHovered, setImageHovered] = useState(false);
+  const activeService = services[activeIndex];
 
   return (
-    <section id="servicos" className="py-28 bg-warm relative overflow-hidden">
-      <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, hsl(195 80% 36%) 1px, transparent 0)", backgroundSize: "40px 40px" }} />
+    <section id="servicos" className="relative overflow-hidden py-28 bg-surface-glass">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-[radial-gradient(circle_at_top,_rgba(190,100%,40%,0.12),_transparent_55%)]" />
+      <div className="pointer-events-none absolute right-10 top-10 h-56 w-56 rounded-full bg-primary/10 blur-3xl" />
+      <div className="pointer-events-none absolute left-10 bottom-10 h-56 w-56 rounded-full bg-primary/10 blur-3xl" />
+
       <div className="container mx-auto px-6 relative z-10">
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-16">
-          <div><span className="inline-block text-teal font-semibold text-sm tracking-widest uppercase mb-3 px-3 py-1 bg-teal/10 rounded-full">O que fazemos</span><h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground">Nossos Serviços</h2></div>
-          <p className="text-muted-foreground max-w-lg text-base leading-relaxed">Oferecemos soluções integradas e sustentáveis que agregam valor e promovem a inovação.</p>
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.8 }}
+          className="text-center max-w-3xl mx-auto mb-14"
+        >
+          <span className="inline-flex items-center justify-center rounded-full border border-primary/20 bg-primary/10 px-4 py-2 text-sm font-semibold uppercase tracking-[0.3em] text-primary">
+            Nossos serviços
+          </span>
+          <h2 className="font-heading text-4xl sm:text-5xl lg:text-[3.6rem] font-bold text-primary mt-6 mb-4">
+            O que oferecemos
+          </h2>
+          <p className="mx-auto text-slate-600 max-w-2xl text-base sm:text-lg leading-relaxed">
+            Um portfólio focado em soluções reais, desenhado para aumentar eficiência, conformidade e crescimento.
+          </p>
         </motion.div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
-          {services.map((service, i) => (
-            <motion.div key={service.title} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.08 }} whileHover={{ y: -8 }} className="group relative bg-card rounded-2xl p-8 border border-border hover:border-teal/30 shadow-card hover:shadow-elevated transition-all duration-500 overflow-hidden cursor-pointer">
-              <div className="absolute inset-0 bg-gradient-to-br from-teal/0 to-teal/0 group-hover:from-teal/5 group-hover:to-teal/10 transition-all duration-700" />
-              <div className="absolute -top-24 -right-24 w-48 h-48 rounded-full bg-gradient-to-br from-teal/20 to-transparent opacity-0 group-hover:opacity-100 blur-3xl transition-all duration-700" />
-              <div className="relative z-10">
-                <motion.div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${service.color} flex items-center justify-center mb-6 shadow-glow`} whileHover={{ scale: 1.12, rotate: 5 }} transition={{ type: "spring", stiffness: 300 }}>
-                  <service.icon className="text-primary-foreground" size={28} />
-                </motion.div>
-                <h3 className="font-heading text-xl font-bold text-foreground mb-3 group-hover:text-teal transition-colors duration-300">{service.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed mb-5 line-clamp-3 group-hover:text-foreground/70 transition-colors">{service.desc}</p>
-                <motion.div className="flex items-center gap-2 text-teal text-sm font-semibold opacity-0 group-hover:opacity-100 transition-all duration-300" whileHover={{ x: 5 }}>
-                  Saiba mais<motion.div whileHover={{ x: 3 }} transition={{ duration: 0.2 }}><ArrowRight size={16} /></motion.div>
-                </motion.div>
+
+        <div className="grid gap-10 lg:grid-cols-[1.6fr_0.9fr] lg:items-stretch">
+          <motion.div
+            initial={{ opacity: 0, x: -24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.8 }}
+            className="h-full rounded-[2.5rem] border border-slate-200 bg-white p-10 shadow-[0_40px_100px_-70px_rgba(15,79,124,0.18)]"
+          >
+            <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+              <div className="max-w-2xl">
+                <span className="inline-flex items-center rounded-full bg-primary/10 px-4 py-2 text-xs uppercase tracking-[0.35em] text-primary">
+                  Serviço em destaque
+                </span>
+                <h3 className="font-heading text-4xl text-slate-900 font-bold mt-6 mb-5">
+                  {activeService.title}
+                </h3>
+                <p className="text-slate-600 leading-8 text-base sm:text-lg">
+                  {activeService.description}
+                </p>
               </div>
-              <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-teal to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            </motion.div>
-          ))}
+            </div>
+
+            <div className="mt-10 grid gap-6 lg:grid-cols-[1.1fr_1fr] items-start">
+              <div className="grid gap-4">
+                {activeService.items.map((item) => (
+                  <div key={item} className="rounded-[1.5rem] border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600 shadow-sm">
+                    {item}
+                  </div>
+                ))}
+              </div>
+              <div className="relative overflow-hidden rounded-[2rem] border border-slate-200 bg-slate-100">
+                <img
+                  src={activeService.image}
+                  alt={activeService.title}
+                  className={`h-full min-h-[320px] w-full object-cover object-center transition-all duration-500 ease-out ${
+                    imageHovered ? "scale-100 brightness-100" : "scale-110 brightness-75"
+                  }`}
+                  onMouseEnter={() => setImageHovered(true)}
+                  onMouseLeave={() => setImageHovered(false)}
+                />
+                <div
+                  className={`pointer-events-none absolute inset-0 bg-navy transition-opacity duration-500 ${
+                    imageHovered ? "opacity-0" : "opacity-35"
+                  }`}
+                />
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.8 }}
+            className="space-y-4"
+          >
+            {services.map((service, index) => (
+              <button
+                key={service.id}
+                type="button"
+                onClick={() => setActiveIndex(index)}
+                className={`w-full rounded-[1.75rem] border px-5 py-5 text-left transition duration-300 ${
+                  activeIndex === index
+                    ? "border-primary/20 bg-primary/10 text-primary shadow-[0_20px_60px_-40px_rgba(19,158,164,0.28)]"
+                    : "border-slate-200 bg-white hover:border-primary/30"
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-3xl bg-primary/10 text-primary shadow-sm">
+                    <service.icon size={20} />
+                  </div>
+                  <div>
+                    <h5 className="text-base font-semibold text-slate-900">{service.title}</h5>
+                  </div>
+                </div>
+              </button>
+            ))}
+          </motion.div>
         </div>
-        <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="bg-gradient-to-br from-navy/5 to-teal/5 rounded-3xl border border-teal/20 p-10 lg:p-14 overflow-hidden relative">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-teal/10 to-transparent rounded-full blur-3xl -z-0" />
-          <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-teal/5 to-transparent rounded-full blur-3xl -z-0" />
-          <div className="relative z-10">
-            <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ delay: 0.2 }} className="text-center mb-12">
-              <motion.div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal to-teal-glow flex items-center justify-center mx-auto mb-6 shadow-glow" whileInView={{ scale: 1.1 }} transition={{ type: "spring" }}><Award className="text-primary-foreground" size={32} /></motion.div>
-              <h3 className="font-heading text-3xl lg:text-4xl font-bold text-foreground mb-3">Verificar Autenticidade de Certificado</h3>
-              <p className="text-muted-foreground max-w-2xl mx-auto text-base">Valide a autenticidade dos seus certificados inserindo o código único.</p>
-            </motion.div>
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="max-w-2xl mx-auto mb-8">
-              <div className="flex flex-col sm:flex-row gap-3">
-                <input type="text" value={certificateCode} onChange={(e) => setCertificateCode(e.target.value.toUpperCase())} onKeyPress={(e) => e.key === "Enter" && handleVerifyCertificate()} placeholder="Digite o código (ex: CS-2024-0001)" className="flex-1 px-6 py-4 rounded-xl bg-white border-2 border-teal/20 focus:border-teal outline-none text-foreground focus:shadow-glow" />
-                <motion.button onClick={handleVerifyCertificate} disabled={isLoading || !certificateCode.trim()} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="px-8 py-4 gradient-teal text-primary-foreground font-semibold rounded-xl hover:shadow-glow disabled:opacity-50 flex items-center gap-2 whitespace-nowrap">
-                  {isLoading ? <><motion.div animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity }}><Loader size={20} /></motion.div>Verificando</> : <><Check size={20} />Verificar</>}
-                </motion.button>
-              </div>
-            </motion.div>
-            {verificationStatus && (<motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className={`max-w-2xl mx-auto rounded-2xl p-8 border-2 ${verificationStatus === "valid" ? "bg-emerald-50 border-emerald-200" : "bg-red-50 border-red-200"}`}><h4 className={`font-bold text-lg mb-2 ${verificationStatus === "valid" ? "text-emerald-900" : "text-red-900"}`}>{verificationStatus === "valid" ? "✓ Certificado Autêntico" : "✗ Certificado Inválido"}</h4>{certificateData && <div className="space-y-2 text-sm"><p><span className="font-semibold">Empresa:</span> {certificateData.company}</p><p><span className="font-semibold">Validez:</span> {certificateData.expiryDate}</p></div>}</motion.div>)}
-          </div>
-        </motion.div>
       </div>
     </section>
   );

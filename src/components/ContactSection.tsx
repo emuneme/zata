@@ -1,11 +1,12 @@
 import { motion } from "framer-motion";
-import { MapPin, Mail, Phone, Send, Clock } from "lucide-react";
+import { MapPin, Mail, Phone, Send, Clock, Globe } from "lucide-react";
 import { useState } from "react";
 
 const contactInfo = [
-  { icon: MapPin, label: "Endereço", value: "Bairro Central, Rua Timor Leste n.° 58, 4° andar", color: "bg-teal/10 text-teal" },
+  { icon: MapPin, label: "Endereço", value: "Rua Timor Leste, Bairro Central C, N.58, Kampfumo, Maputo Cidade", color: "bg-teal/10 text-teal" },
   { icon: Mail, label: "Email", value: "info@compliancesolutions.co.mz", color: "bg-teal/10 text-teal" },
-  { icon: Phone, label: "Telefone", value: "+258 846 247 037", color: "bg-teal/10 text-teal" },
+  { icon: Phone, label: "Telefone", value: "+258 82 624 7037 / +258 84 624 7037", color: "bg-teal/10 text-teal" },
+  { icon: Globe, label: "Website", value: "www.compliancesolutions.co.mz", color: "bg-teal/10 text-teal" },
   { icon: Clock, label: "Horário", value: "Segunda a Sexta, 8h – 17h", color: "bg-teal/10 text-teal" },
 ];
 

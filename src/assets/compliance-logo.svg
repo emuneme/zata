@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220">
+  <defs>
+    <style>
+      .text-main { font: 700 42px Inter, system-ui, sans-serif; fill: #0f4f7c; }
+      .text-tag { font: 400 24px Inter, system-ui, sans-serif; fill: #94a3b8; }
+    </style>
+  </defs>
+  <g transform="translate(20 20)">
+    <path d="M90 20a72 72 0 1 1 0 144 72 72 0 0 1 0-144Z" fill="#0f5f8f" />
+    <circle cx="90" cy="90" r="22" fill="#044f73" />
+    <path d="M246 20a56 56 0 0 1 56 56v8a56 56 0 0 1-56 56 56 56 0 0 1-56-56v-8a56 56 0 0 1 56-56Zm0 24a32 32 0 0 0-32 32v8a32 32 0 0 0 32 32 32 32 0 0 0 32-32v-8a32 32 0 0 0-32-32Z" fill="#b8bcc4" />
+  </g>
+  <text x="280" y="84" class="text-main">Compliance Solutions Lda</text>
+  <text x="280" y="132" class="text-tag">Conformidade e Dinamismo</text>
+</svg>

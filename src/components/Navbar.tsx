@@ -1,12 +1,13 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import complianceLogo from "@/assets/compliance-logo.svg";
 
 const navLinks = [
   { label: "Início", href: "#inicio" },
+  { label: "Sobre nós", href: "#about-us" },
   { label: "Serviços", href: "#servicos" },
-  { label: "Sobre Nós", href: "#sobre" },
-  { label: "Contactos", href: "#contactos" },
+  { label: "Contacto", href: "#contactos" },
 ];
 
 const Navbar = () => {
@@ -38,9 +39,7 @@ const Navbar = () => {
             className="absolute left-1/2 transform -translate-x-1/2 md:relative md:translate-x-0 md:left-0 flex items-center gap-3 group"
             whileHover={{ scale: 1.05 }}
           >
-            <div className="w-11 h-11 rounded-xl gradient-teal flex items-center justify-center shadow-glow group-hover:shadow-lg transition-all">
-              <span className="text-primary-foreground font-heading font-bold text-lg">CS</span>
-            </div>
+            <img src={complianceLogo} alt="Compliance Solutions" className="h-11 w-11 object-contain rounded-xl shadow-glow" />
             <div className="hidden sm:block">
               <span className="text-primary-foreground font-heading font-semibold text-lg leading-tight block">
                 Compliance Solutions

@@ -1,30 +1,28 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, Shield, Award, TrendingUp } from "lucide-react";
-import heroBg1 from "@/assets/hero-bg.jpg";
-import heroBg2 from "@/assets/hero-slide2.jpg";
-import heroBg3 from "@/assets/hero-slide3.jpg";
+import heroBg1 from "@/assets/cert-maquinas.png";
+import heroBg2 from "@/assets/consultoria ambiental.png";
+import heroBg3 from "@/assets/hero-slide3.png";
 
 const slides = [
   {
     image: heroBg1,
-    badge: "Consultoria & Outsourcing",
+    badge: "ZATA - Compliance Solutions",
     title: (
       <>
-        Impulsionamos o{" "}
-        <span className="text-gradient">sucesso</span> da sua empresa
+        Soluções de compliance que certificam <span className="text-gradient">pessoas</span>, máquinas e empresas
       </>
     ),
     subtitle:
-      "Somos uma equipa de jovens pronta para responder as necessidades da sua empresa com soluções integradas e sustentáveis.",
+      "Desenvolvemos e implementamos soluções abrangentes para certificação ISO, formação corporativa e conformidade operacional.",
   },
   {
     image: heroBg2,
     badge: "Certificação ISO",
     title: (
       <>
-        Certificação que{" "}
-        <span className="text-gradient">transforma</span> negócios
+        Certificação que <span className="text-gradient">transforma</span> negócios
       </>
     ),
     subtitle:
