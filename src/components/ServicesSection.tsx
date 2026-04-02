@@ -96,108 +96,206 @@ const ServicesSection = () => {
   const [imageHovered, setImageHovered] = useState(false);
   const activeService = services[activeIndex];
 
+  const getColorClass = (index) => {
+    const colors = ["purple", "coral", "aqua", "purple", "coral", "aqua"];
+    return colors[index % colors.length];
+  };
+
+  const getGradientClass = (color) => {
+    switch(color) {
+      case "coral": return "gradient-coral";
+      case "aqua": return "gradient-aqua";
+      default: return "gradient-primary";
+    }
+  };
+
   return (
-    <section id="servicos" className="relative overflow-hidden py-28 bg-surface-glass">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-[radial-gradient(circle_at_top,_rgba(190,100%,40%,0.12),_transparent_55%)]" />
-      <div className="pointer-events-none absolute right-10 top-10 h-56 w-56 rounded-full bg-primary/10 blur-3xl" />
-      <div className="pointer-events-none absolute left-10 bottom-10 h-56 w-56 rounded-full bg-primary/10 blur-3xl" />
+    <section id="servicos" className="relative overflow-hidden py-32 bg-premium-light">
+      {/* Decorative Background Elements */}
+      <motion.div
+        animate={{ rotate: 360 }}
+        transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+        className="pointer-events-none absolute -top-32 -right-32 w-80 h-80 rounded-organic border border-purple/10 opacity-40"
+      />
+      <motion.div
+        animate={{ rotate: -360 }}
+        transition={{ duration: 35, repeat: Infinity, ease: "linear" }}
+        className="pointer-events-none absolute -bottom-32 -left-32 w-96 h-96 rounded-organic-2 bg-gradient-to-tr from-coral/8 to-aqua/8 blur-3xl"
+      />
+      <motion.div
+        animate={{ y: [0, 40, 0] }}
+        transition={{ duration: 10, repeat: Infinity }}
+        className="pointer-events-none absolute top-1/3 right-1/3 w-72 h-72 rounded-organic-3 bg-gradient-to-bl from-purple/10 to-coral/10 blur-2xl"
+      />
 
       <div className="container mx-auto px-6 relative z-10">
+        {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.8 }}
-          className="text-center max-w-3xl mx-auto mb-14"
+          className="text-center max-w-4xl mx-auto mb-20"
         >
-          <span className="inline-flex items-center justify-center rounded-full border border-primary/20 bg-primary/10 px-4 py-2 text-sm font-semibold uppercase tracking-[0.3em] text-primary">
-            Nossos serviços
-          </span>
-          <h2 className="font-heading text-4xl sm:text-5xl lg:text-[3.6rem] font-bold text-primary mt-6 mb-4">
-            O que oferecemos
+          <motion.span 
+            className="inline-flex items-center justify-center rounded-full border border-purple/20 bg-gradient-to-r from-purple/10 to-coral/10 px-6 py-3 text-sm font-bold uppercase tracking-[0.4em] text-purple gap-2"
+          >
+            ✨ Portfólio Completo
+          </motion.span>
+          <h2 className="font-heading text-5xl sm:text-6xl lg:text-7xl font-bold mt-8 mb-6 bg-gradient-to-r from-purple via-coral to-aqua bg-clip-text text-transparent">
+            Soluções Premium
           </h2>
-          <p className="mx-auto text-slate-600 max-w-2xl text-base sm:text-lg leading-relaxed">
-            Um portfólio focado em soluções reais, desenhado para aumentar eficiência, conformidade e crescimento.
+          <p className="mx-auto text-slate-700 max-w-3xl text-lg sm:text-xl leading-relaxed font-body">
+            Seis linhas estratégicas de consultoria, certificação e formação que transformam empresas e elevam a conformidade operacional.
           </p>
         </motion.div>
 
-        <div className="grid gap-10 lg:grid-cols-[1.6fr_0.9fr] lg:items-stretch">
+        {/* Main Content Grid */}
+        <div className="grid gap-12 lg:grid-cols-[1.8fr_0.95fr] lg:items-stretch mb-8">
+          {/* Featured Service Card */}
           <motion.div
-            initial={{ opacity: 0, x: -24 }}
+            initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.8 }}
-            className="h-full rounded-[2.5rem] border border-slate-200 bg-white p-10 shadow-[0_40px_100px_-70px_rgba(15,79,124,0.18)]"
+            className={`relative h-full rounded-3xl overflow-hidden glass-premium border backdrop-blur-3xl p-12 hover-lift ${getGradientClass(getColorClass(activeIndex))} shadow-elevated`}
+            style={{
+              background: `linear-gradient(135deg, hsl(0 0% 100% / 0.98), hsl(0 0% 100% / 0.92))`,
+            }}
           >
-            <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-              <div className="max-w-2xl">
-                <span className="inline-flex items-center rounded-full bg-primary/10 px-4 py-2 text-xs uppercase tracking-[0.35em] text-primary">
-                  Serviço em destaque
-                </span>
-                <h3 className="font-heading text-4xl text-slate-900 font-bold mt-6 mb-5">
-                  {activeService.title}
-                </h3>
-                <p className="text-slate-600 leading-8 text-base sm:text-lg">
-                  {activeService.description}
-                </p>
-              </div>
-            </div>
+            {/* Top Accent */}
+            <div className="absolute -top-20 -right-20 w-48 h-48 rounded-full opacity-5 blur-3xl" />
 
-            <div className="mt-10 grid gap-6 lg:grid-cols-[1.1fr_1fr] items-start">
-              <div className="grid gap-4">
-                {activeService.items.map((item) => (
-                  <div key={item} className="rounded-[1.5rem] border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600 shadow-sm">
-                    {item}
-                  </div>
+            <div className="relative z-10">
+              <motion.div 
+                initial={{ scale: 0.8, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ delay: 0.1 }}
+                className="flex items-center gap-4 mb-6"
+              >
+                <div className={`p-4 rounded-2xl ${
+                  getColorClass(activeIndex) === "coral" ? "bg-coral/15 text-coral" :
+                  getColorClass(activeIndex) === "aqua" ? "bg-aqua/15 text-aqua-light" :
+                  "bg-purple/15 text-purple"
+                }`}>
+                  <activeService.icon size={28} />
+                </div>
+                <span className="text-xs font-bold uppercase tracking-[0.3em] text-slate-500">Destaque</span>
+              </motion.div>
+
+              <motion.h3 
+                layout
+                className="font-heading text-4xl sm:text-5xl font-bold text-dark mb-5 leading-tight"
+              >
+                {activeService.title}
+              </motion.h3>
+
+              <motion.p 
+                layout
+                className="text-slate-700 leading-8 text-lg mb-10 font-body"
+              >
+                {activeService.description}
+              </motion.p>
+
+              {/* Items Grid */}
+              <div className="grid gap-4 mb-10">
+                {activeService.items.map((item, idx) => (
+                  <motion.div
+                    key={item}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: idx * 0.1 }}
+                    className="flex items-start gap-3 p-4 rounded-2xl bg-slate-50/80 border border-slate-100"
+                  >
+                    <Check size={20} className="text-aqua mt-0.5 flex-shrink-0" />
+                    <span className="text-sm font-medium text-slate-700">{item}</span>
+                  </motion.div>
                 ))}
               </div>
-              <div className="relative overflow-hidden rounded-[2rem] border border-slate-200 bg-slate-100">
+
+              {/* Image */}
+              <motion.div
+                layout
+                className="relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 group"
+              >
                 <img
                   src={activeService.image}
                   alt={activeService.title}
-                  className={`h-full min-h-[320px] w-full object-cover object-center transition-all duration-500 ease-out ${
+                  className={`w-full h-80 object-cover object-center transition-all duration-700 ease-out ${
                     imageHovered ? "scale-100 brightness-100" : "scale-110 brightness-75"
                   }`}
                   onMouseEnter={() => setImageHovered(true)}
                   onMouseLeave={() => setImageHovered(false)}
                 />
                 <div
-                  className={`pointer-events-none absolute inset-0 bg-navy transition-opacity duration-500 ${
-                    imageHovered ? "opacity-0" : "opacity-35"
+                  className={`pointer-events-none absolute inset-0 bg-gradient-to-tr from-dark/40 to-transparent transition-opacity duration-500 ${
+                    imageHovered ? "opacity-0" : "opacity-40"
                   }`}
                 />
-              </div>
+              </motion.div>
             </div>
           </motion.div>
 
+          {/* Services List */}
           <motion.div
-            initial={{ opacity: 0, x: 24 }}
+            initial={{ opacity: 0, x: 40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.8 }}
-            className="space-y-4"
+            className="space-y-3 h-fit"
           >
-            {services.map((service, index) => (
-              <button
-                key={service.id}
-                type="button"
-                onClick={() => setActiveIndex(index)}
-                className={`w-full rounded-[1.75rem] border px-5 py-5 text-left transition duration-300 ${
-                  activeIndex === index
-                    ? "border-primary/20 bg-primary/10 text-primary shadow-[0_20px_60px_-40px_rgba(19,158,164,0.28)]"
-                    : "border-slate-200 bg-white hover:border-primary/30"
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-3xl bg-primary/10 text-primary shadow-sm">
-                    <service.icon size={20} />
+            {services.map((service, index) => {
+              const color = getColorClass(index);
+              const bgColor = color === "coral" ? "bg-coral/8 border-coral/20" :
+                              color === "aqua" ? "bg-aqua/8 border-aqua/20" :
+                              "bg-purple/8 border-purple/20";
+              const textColor = color === "coral" ? "text-coral" :
+                                color === "aqua" ? "text-aqua" :
+                                "text-purple";
+
+              return (
+                <motion.button
+                  key={service.id}
+                  type="button"
+                  onClick={() => setActiveIndex(index)}
+                  whileHover={{ x: 4 }}
+                  whileTap={{ scale: 0.98 }}
+                  className={`w-full rounded-2xl border px-6 py-5 text-left transition-all duration-300 group ${
+                    activeIndex === index
+                      ? `${bgColor} shadow-elevated border-2 ${textColor === "text-coral" ? "border-coral/40" : textColor === "text-aqua" ? "border-aqua/40" : "border-purple/40"}`
+                      : "bg-white border-slate-200 hover:border-slate-300"
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <motion.div 
+                      className={`flex h-11 w-11 items-center justify-center rounded-xl ${
+                        activeIndex === index ? bgColor : "bg-slate-100"
+                      } ${textColor} flex-shrink-0`}
+                      whileHover={{ rotate: 10 }}
+                    >
+                      <service.icon size={20} />
+                    </motion.div>
+                    <div className="flex-1">
+                      <h5 className={`text-sm font-bold tracking-tight leading-snug ${
+                        activeIndex === index ? textColor : "text-slate-900"
+                      }`}>
+                        {service.title}
+                      </h5>
+                    </div>
+                    {activeIndex === index && (
+                      <motion.div
+                        layoutId="indicator"
+                        className={`w-2 h-2 rounded-full ${
+                          color === "coral" ? "bg-coral" :
+                          color === "aqua" ? "bg-aqua" :
+                          "bg-purple"
+                        }`}
+                      />
+                    )}
                   </div>
-                  <div>
-                    <h5 className="text-base font-semibold text-slate-900">{service.title}</h5>
-                  </div>
-                </div>
-              </button>
-            ))}
+                </motion.button>
+              );
+            })}
           </motion.div>
         </div>
       </div>

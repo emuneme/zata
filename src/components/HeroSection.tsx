@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, Shield, Award, TrendingUp } from "lucide-react";
+import { ChevronLeft, ChevronRight, Shield, Award, TrendingUp, Sparkles } from "lucide-react";
 import heroBg1 from "@/assets/cert-maquinas.png";
 import heroBg2 from "@/assets/consultoria ambiental.png";
 import heroBg3 from "@/assets/hero-slide3.png";
@@ -8,37 +8,39 @@ import heroBg3 from "@/assets/hero-slide3.png";
 const slides = [
   {
     image: heroBg1,
-    badge: "ZATA - Compliance Solutions",
+    badge: "✨ ZATA - Compliance Solutions",
     title: (
       <>
-        Soluções de compliance que certificam <span className="text-gradient">pessoas</span>, máquinas e empresas
+        Soluções de compliance que <span className="text-gradient-premium">transformam negócios</span>
       </>
     ),
     subtitle:
-      "Desenvolvemos e implementamos soluções abrangentes para certificação ISO, formação corporativa e conformidade operacional.",
+      "Certificação ISO, conformidade operacional e formação especializada. Confiamos em precisão, inovação e excelência.",
+    accentColor: "purple",
   },
   {
     image: heroBg2,
-    badge: "Certificação ISO",
+    badge: "🎯 Certificação ISO",
     title: (
       <>
-        Certificação que <span className="text-gradient">transforma</span> negócios
+        Implementação que <span className="text-gradient-coral">impulsiona resultados</span>
       </>
     ),
     subtitle:
-      "Ajudamos empresas no processo de implementação dos padrões internacionais de gestão para conquistarem a certificação.",
+      "Padrões internacionais de gestão que fortalecem sua competitividade e conformidade no mercado global.",
+    accentColor: "coral",
   },
   {
     image: heroBg3,
-    badge: "Auditoria & Formação",
+    badge: "🔍 Auditoria & Formação",
     title: (
       <>
-        Excelência em{" "}
-        <span className="text-gradient">qualidade</span> e conformidade
+        Excelência operacional com <span className="text-gradient-aqua">qualidade garantida</span>
       </>
     ),
     subtitle:
-      "Avaliação sistemática e formação corporativa para melhorar a eficiência e eficácia da sua empresa.",
+      "Avaliação sistemática, formação corporativa e certificação de operadores para máxima eficiência.",
+    accentColor: "aqua",
   },
 ];
 
@@ -56,7 +58,7 @@ const HeroSection = () => {
   const slide = slides[current];
 
   return (
-    <section id="inicio" className="relative h-screen min-h-[700px] max-h-[1000px] overflow-hidden">
+    <section id="inicio" className="relative h-screen min-h-[700px] max-h-[1000px] overflow-hidden bg-dark">
       {/* Background images with crossfade */}
       <AnimatePresence mode="sync">
         <motion.div
@@ -75,19 +77,31 @@ const HeroSection = () => {
         </motion.div>
       </AnimatePresence>
 
-      {/* Overlays */}
-      <div className="absolute inset-0 gradient-hero opacity-85" />
-      <div className="absolute inset-0 bg-gradient-to-r from-navy/80 via-navy/40 to-transparent" />
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-navy to-transparent" />
+      {/* Premium Gradient Overlays */}
+      <div className="absolute inset-0 gradient-hero opacity-90" />
+      <div className="absolute inset-0 bg-gradient-to-r from-dark/95 via-dark/50 to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-dark via-dark/60 to-transparent" />
 
-      {/* Decorative elements */}
-      <div className="absolute top-20 right-20 w-[500px] h-[500px] rounded-full border border-teal/10 opacity-40" />
-      <div className="absolute top-32 right-32 w-[400px] h-[400px] rounded-full border border-teal/5 opacity-30" />
-      <div className="absolute -bottom-20 -left-20 w-[600px] h-[600px] bg-teal/5 rounded-full blur-[120px]" />
+      {/* Decorative Organic Shapes */}
+      <motion.div
+        animate={{ rotate: 360 }}
+        transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+        className="absolute top-10 right-10 w-[400px] h-[400px] rounded-organic border border-aqua/15 opacity-30"
+      />
+      <motion.div
+        animate={{ rotate: -360 }}
+        transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+        className="absolute -bottom-32 -left-32 w-[500px] h-[500px] rounded-organic-2 bg-gradient-to-br from-purple/10 to-coral/10 blur-[100px]"
+      />
+      <motion.div
+        animate={{ y: [0, 30, 0] }}
+        transition={{ duration: 8, repeat: Infinity }}
+        className="absolute top-1/2 right-1/4 w-[300px] h-[300px] rounded-organic-3 bg-gradient-to-bl from-coral/8 to-aqua/8 blur-3xl"
+      />
 
       {/* Content */}
       <div className="container mx-auto px-6 relative z-10 h-full flex items-center">
-        <div className="max-w-3xl">
+        <div className="max-w-4xl">
           <AnimatePresence mode="wait">
             <motion.div
               key={`content-${current}`}
@@ -96,37 +110,53 @@ const HeroSection = () => {
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.7, ease: "easeOut" }}
             >
-              <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full glass-dark text-teal-glow text-sm font-medium mb-8">
-                <Shield size={14} />
+              <motion.span 
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full glass-dark backdrop-blur-xl border border-purple/20 text-white text-sm font-semibold mb-10 hover-glow-purple"
+              >
+                <Sparkles size={16} className="text-aqua-glow" />
                 {slide.badge}
-              </span>
+              </motion.span>
 
-              <h1 className="font-heading text-4xl sm:text-5xl lg:text-[3.5rem] xl:text-6xl font-bold text-primary-foreground leading-[1.1] mb-7">
+              <motion.h1 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 }}
+                className="font-heading text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold text-white leading-[1.05] mb-8 tracking-tight"
+              >
                 {slide.title}
-              </h1>
+              </motion.h1>
 
-              <p className="text-primary-foreground/65 text-lg sm:text-xl max-w-xl mb-10 font-body leading-relaxed">
+              <motion.p 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+                className="text-white/70 text-lg sm:text-xl max-w-2xl mb-12 font-body leading-relaxed"
+              >
                 {slide.subtitle}
-              </p>
+              </motion.p>
 
-              <div className="flex flex-wrap gap-4">
+              <motion.div 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+                className="flex flex-wrap gap-5"
+              >
                 <a
                   href="#servicos"
-                  className="group gradient-teal text-primary-foreground px-8 py-4 rounded-xl font-semibold text-base hover:shadow-glow transition-all duration-300 flex items-center gap-2"
+                  className="group gradient-primary text-white px-9 py-5 rounded-2xl font-bold text-base hover:shadow-glow-purple hover-lift shadow-lg transition-all duration-300 flex items-center gap-3"
                 >
-                  Nossos Serviços
-                  <ChevronRight
-                    size={18}
-                    className="group-hover:translate-x-1 transition-transform"
-                  />
+                  Explorar Serviços
+                  <ChevronRight size={20} className="group-hover:translate-x-2 transition-transform" />
                 </a>
                 <a
                   href="#contactos"
-                  className="border-2 border-primary-foreground/20 text-primary-foreground px-8 py-4 rounded-xl font-semibold text-base hover:bg-primary-foreground/10 hover:border-primary-foreground/30 transition-all duration-300"
+                  className="group border-2 border-white/30 text-white px-9 py-5 rounded-2xl font-bold text-base hover:border-aqua hover:bg-aqua/10 hover-glow-aqua hover-lift transition-all duration-300 backdrop-blur-sm"
                 >
-                  Fale Connosco
+                  Contacte-nos
                 </a>
-              </div>
+              </motion.div>
             </motion.div>
           </AnimatePresence>
 
@@ -135,55 +165,63 @@ const HeroSection = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
-            className="mt-16 flex gap-10"
+            className="mt-20 grid grid-cols-3 gap-8 pt-12 border-t border-white/10"
           >
             {[
-              { icon: Award, label: "Certificações", value: "50+" },
-              { icon: TrendingUp, label: "Clientes", value: "100+" },
-              { icon: Shield, label: "Auditorias", value: "200+" },
+              { icon: Award, label: "Certificações", value: "50+", color: "purple" },
+              { icon: TrendingUp, label: "Clientes", value: "100+", color: "coral" },
+              { icon: Shield, label: "Auditorias", value: "200+", color: "aqua" },
             ].map((stat) => (
-              <div key={stat.label} className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-teal/15 flex items-center justify-center">
-                  <stat.icon className="text-teal-glow" size={18} />
+              <motion.div 
+                key={stat.label}
+                whileHover={{ y: -5 }}
+                className="flex items-center gap-4"
+              >
+                <div className={`w-12 h-12 rounded-xl flex items-center justify-center backdrop-blur-xl border ${
+                  stat.color === "purple" ? "bg-purple/10 border-purple/20 text-purple-glow" :
+                  stat.color === "coral" ? "bg-coral/10 border-coral/20 text-coral-light" :
+                  "bg-aqua/10 border-aqua/20 text-aqua-glow"
+                }`}>
+                  <stat.icon size={20} />
                 </div>
                 <div>
-                  <div className="text-primary-foreground font-heading font-bold text-xl leading-none">
+                  <div className="text-white font-heading font-bold text-2xl leading-none">
                     {stat.value}
                   </div>
-                  <div className="text-primary-foreground/40 text-xs font-body mt-0.5">
+                  <div className="text-white/40 text-sm font-body mt-1">
                     {stat.label}
                   </div>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </motion.div>
         </div>
       </div>
 
       {/* Slide controls */}
-      <div className="absolute bottom-10 right-6 sm:right-10 z-20 flex items-center gap-3">
+      <div className="absolute bottom-12 right-8 z-20 flex items-center gap-4">
         <button
           onClick={prev}
-          className="w-11 h-11 rounded-full glass-dark flex items-center justify-center text-primary-foreground/70 hover:text-teal-glow transition-colors"
+          className="w-12 h-12 rounded-xl glass-dark flex items-center justify-center text-white/60 hover:text-aqua-glow hover-glow-aqua transition-all duration-300 hover-lift"
           aria-label="Previous slide"
         >
-          <ChevronLeft size={20} />
+          <ChevronLeft size={22} />
         </button>
 
         {/* Dots */}
-        <div className="flex gap-2">
+        <div className="flex gap-2 px-4 py-2 rounded-full glass-dark backdrop-blur-xl">
           {slides.map((_, i) => (
             <button
               key={i}
               onClick={() => setCurrent(i)}
-              className="group relative h-2 rounded-full overflow-hidden transition-all duration-500"
-              style={{ width: i === current ? 32 : 8 }}
+              className="group relative h-2.5 rounded-full overflow-hidden transition-all duration-500"
+              style={{ width: i === current ? 36 : 10 }}
               aria-label={`Go to slide ${i + 1}`}
             >
-              <div className="absolute inset-0 bg-primary-foreground/20 rounded-full" />
+              <div className="absolute inset-0 bg-white/20 rounded-full" />
               {i === current && (
                 <motion.div
-                  className="absolute inset-0 gradient-teal rounded-full"
+                  className="absolute inset-0 gradient-premium rounded-full"
                   layoutId="activeDot"
                   transition={{ type: "spring", stiffness: 300, damping: 30 }}
                 />
@@ -194,19 +232,19 @@ const HeroSection = () => {
 
         <button
           onClick={next}
-          className="w-11 h-11 rounded-full glass-dark flex items-center justify-center text-primary-foreground/70 hover:text-teal-glow transition-colors"
+          className="w-12 h-12 rounded-xl glass-dark flex items-center justify-center text-white/60 hover:text-aqua-glow hover-glow-aqua transition-all duration-300 hover-lift"
           aria-label="Next slide"
         >
-          <ChevronRight size={20} />
+          <ChevronRight size={22} />
         </button>
       </div>
 
       {/* Slide counter */}
-      <div className="absolute bottom-10 left-6 sm:left-10 z-20">
-        <span className="text-primary-foreground/30 font-heading text-sm tracking-widest">
-          <span className="text-teal-glow font-bold text-lg">{String(current + 1).padStart(2, "0")}</span>
-          {" / "}
-          {String(slides.length).padStart(2, "0")}
+      <div className="absolute bottom-12 left-8 z-20">
+        <span className="text-white/30 font-heading text-sm tracking-widest">
+          <span className="text-aqua-glow font-bold text-xl">{String(current + 1).padStart(2, "0")}</span>
+          <span className="text-white/40">{" / "}</span>
+          <span className="text-white/40">{String(slides.length).padStart(2, "0")}</span>
         </span>
       </div>
     </section>
