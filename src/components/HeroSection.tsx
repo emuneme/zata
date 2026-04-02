@@ -9,23 +9,36 @@ const slides = [
   {
     image: heroBg1,
     badge: "ZATA - Compliance Solutions",
-    title: "Soluções de Compliance para Empresas Modernas",
+    title: (
+      <>
+        Soluções de compliance que certificam <span className="text-gradient">pessoas</span>, máquinas e empresas
+      </>
+    ),
     subtitle:
-      "Certificações ISO, conformidade operacional e formação especializada que levam sua empresa ao próximo nível.",
+      "Desenvolvemos e implementamos soluções abrangentes para certificação ISO, formação corporativa e conformidade operacional.",
   },
   {
     image: heroBg2,
     badge: "Certificação ISO",
-    title: "Implementação de Normas Internacionais",
+    title: (
+      <>
+        Certificação que <span className="text-gradient">transforma</span> negócios
+      </>
+    ),
     subtitle:
-      "Processo estruturado e eficiente para conquistar suas certificações de gestão de qualidade.",
+      "Ajudamos empresas no processo de implementação dos padrões internacionais de gestão para conquistarem a certificação.",
   },
   {
     image: heroBg3,
-    badge: "Consultoria & Auditoria",
-    title: "Conformidade Operacional Garantida",
+    badge: "Auditoria & Formação",
+    title: (
+      <>
+        Excelência em{" "}
+        <span className="text-gradient">qualidade</span> e conformidade
+      </>
+    ),
     subtitle:
-      "Auditorias sistemáticas e consultoria integrada para otimizar processos e garantir conformidade.",
+      "Avaliação sistemática e formação corporativa para melhorar a eficiência e eficácia da sua empresa.",
   },
 ];
 
@@ -43,15 +56,15 @@ const HeroSection = () => {
   const slide = slides[current];
 
   return (
-    <section id="inicio" className="relative h-screen min-h-[700px] max-h-[1000px] overflow-hidden bg-navy">
-      {/* Background Image */}
+    <section id="inicio" className="relative h-screen min-h-[700px] max-h-[1000px] overflow-hidden">
+      {/* Background images with crossfade */}
       <AnimatePresence mode="sync">
         <motion.div
           key={current}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
+          initial={{ opacity: 0, scale: 1.08 }}
+          animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 1 }}
+          transition={{ duration: 1.2, ease: "easeInOut" }}
           className="absolute inset-0"
         >
           <img
@@ -62,10 +75,15 @@ const HeroSection = () => {
         </motion.div>
       </AnimatePresence>
 
-      {/* Professional Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-hero opacity-75" />
-      <div className="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/60 to-transparent" />
+      {/* Overlays */}
+      <div className="absolute inset-0 gradient-hero opacity-85" />
+      <div className="absolute inset-0 bg-gradient-to-r from-navy/80 via-navy/40 to-transparent" />
       <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-navy to-transparent" />
+
+      {/* Decorative elements */}
+      <div className="absolute top-20 right-20 w-[500px] h-[500px] rounded-full border border-teal/10 opacity-40" />
+      <div className="absolute top-32 right-32 w-[400px] h-[400px] rounded-full border border-teal/5 opacity-30" />
+      <div className="absolute -bottom-20 -left-20 w-[600px] h-[600px] bg-teal/5 rounded-full blur-[120px]" />
 
       {/* Content */}
       <div className="container mx-auto px-6 relative z-10 h-full flex items-center">
@@ -73,100 +91,123 @@ const HeroSection = () => {
           <AnimatePresence mode="wait">
             <motion.div
               key={`content-${current}`}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.7, ease: "easeOut" }}
             >
-              <motion.span 
-                className="inline-block px-4 py-2 bg-white/10 backdrop-blur-md border border-white/20 text-white text-sm font-semibold rounded-lg mb-8"
-              >
+              <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full glass-dark text-teal-glow text-sm font-medium mb-8">
+                <Shield size={14} />
                 {slide.badge}
-              </motion.span>
+              </span>
 
-              <motion.h1 
-                className="font-heading text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6"
-              >
+              <h1 className="font-heading text-4xl sm:text-5xl lg:text-[3.5rem] xl:text-6xl font-bold text-primary-foreground leading-[1.1] mb-7">
                 {slide.title}
-              </motion.h1>
+              </h1>
 
-              <motion.p 
-                className="text-white/80 text-lg sm:text-xl max-w-2xl mb-10 font-body leading-relaxed"
-              >
+              <p className="text-primary-foreground/65 text-lg sm:text-xl max-w-xl mb-10 font-body leading-relaxed">
                 {slide.subtitle}
-              </motion.p>
+              </p>
 
-              <motion.div 
-                className="flex flex-wrap gap-4"
-              >
+              <div className="flex flex-wrap gap-4">
                 <a
                   href="#servicos"
-                  className="group gradient-primary text-white px-8 py-3 rounded-lg font-semibold text-base hover:shadow-lg transition-smooth flex items-center gap-2"
+                  className="group gradient-teal text-primary-foreground px-8 py-4 rounded-xl font-semibold text-base hover:shadow-glow transition-all duration-300 flex items-center gap-2"
                 >
                   Nossos Serviços
-                  <ChevronRight size={18} className="group-hover:translate-x-1 transition-transform" />
+                  <ChevronRight
+                    size={18}
+                    className="group-hover:translate-x-1 transition-transform"
+                  />
                 </a>
                 <a
                   href="#contactos"
-                  className="border-2 border-white/30 text-white px-8 py-3 rounded-lg font-semibold text-base hover:bg-white/10 transition-smooth"
+                  className="border-2 border-primary-foreground/20 text-primary-foreground px-8 py-4 rounded-xl font-semibold text-base hover:bg-primary-foreground/10 hover:border-primary-foreground/30 transition-all duration-300"
                 >
-                  Contacte-nos
+                  Fale Connosco
                 </a>
-              </motion.div>
+              </div>
             </motion.div>
           </AnimatePresence>
 
-          {/* Stats */}
+          {/* Stats bar */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
-            className="mt-20 grid grid-cols-3 gap-10 pt-12 border-t border-white/20"
+            transition={{ duration: 0.8, delay: 0.6 }}
+            className="mt-16 flex gap-10"
           >
             {[
-              { label: "Certificações", value: "50+" },
-              { label: "Clientes", value: "100+" },
-              { label: "Auditorias", value: "200+" },
+              { icon: Award, label: "Certificações", value: "50+" },
+              { icon: TrendingUp, label: "Clientes", value: "100+" },
+              { icon: Shield, label: "Auditorias", value: "200+" },
             ].map((stat) => (
-              <div key={stat.label}>
-                <div className="text-3xl font-bold text-white mb-1">{stat.value}</div>
-                <div className="text-white/60 text-sm font-body">{stat.label}</div>
+              <div key={stat.label} className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-teal/15 flex items-center justify-center">
+                  <stat.icon className="text-teal-glow" size={18} />
+                </div>
+                <div>
+                  <div className="text-primary-foreground font-heading font-bold text-xl leading-none">
+                    {stat.value}
+                  </div>
+                  <div className="text-primary-foreground/40 text-xs font-body mt-0.5">
+                    {stat.label}
+                  </div>
+                </div>
               </div>
             ))}
           </motion.div>
         </div>
       </div>
 
-      {/* Navigation Controls */}
-      <div className="absolute bottom-8 right-8 z-20 flex items-center gap-4">
+      {/* Slide controls */}
+      <div className="absolute bottom-10 right-6 sm:right-10 z-20 flex items-center gap-3">
         <button
           onClick={prev}
-          className="w-10 h-10 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center text-white hover:bg-white/20 transition-smooth"
+          className="w-11 h-11 rounded-full glass-dark flex items-center justify-center text-primary-foreground/70 hover:text-teal-glow transition-colors"
           aria-label="Previous slide"
         >
           <ChevronLeft size={20} />
         </button>
 
+        {/* Dots */}
         <div className="flex gap-2">
           {slides.map((_, i) => (
             <button
               key={i}
               onClick={() => setCurrent(i)}
-              className={`h-1.5 rounded transition-all ${
-                i === current ? "w-8 bg-white" : "w-2 bg-white/40 hover:bg-white/60"
-              }`}
+              className="group relative h-2 rounded-full overflow-hidden transition-all duration-500"
+              style={{ width: i === current ? 32 : 8 }}
               aria-label={`Go to slide ${i + 1}`}
-            />
+            >
+              <div className="absolute inset-0 bg-primary-foreground/20 rounded-full" />
+              {i === current && (
+                <motion.div
+                  className="absolute inset-0 gradient-teal rounded-full"
+                  layoutId="activeDot"
+                  transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                />
+              )}
+            </button>
           ))}
         </div>
 
         <button
           onClick={next}
-          className="w-10 h-10 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center text-white hover:bg-white/20 transition-smooth"
+          className="w-11 h-11 rounded-full glass-dark flex items-center justify-center text-primary-foreground/70 hover:text-teal-glow transition-colors"
           aria-label="Next slide"
         >
           <ChevronRight size={20} />
         </button>
+      </div>
+
+      {/* Slide counter */}
+      <div className="absolute bottom-10 left-6 sm:left-10 z-20">
+        <span className="text-primary-foreground/30 font-heading text-sm tracking-widest">
+          <span className="text-teal-glow font-bold text-lg">{String(current + 1).padStart(2, "0")}</span>
+          {" / "}
+          {String(slides.length).padStart(2, "0")}
+        </span>
       </div>
     </section>
   );

@@ -6,63 +6,61 @@
 
 @layer base {
   :root {
-    /* Corporate Professional Palette */
-    --background: 0 0% 98%;
-    --foreground: 210 40% 18%;
+    --background: 214 45% 97%;
+    --foreground: 214 18% 16%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 210 40% 18%;
+    --card: 214 95% 99%;
+    --card-foreground: 214 20% 18%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 210 40% 18%;
+    --popover: 214 95% 99%;
+    --popover-foreground: 214 20% 18%;
 
-    --primary: 210 60% 30%;
+    --primary: 190 100% 40%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 30% 55%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 200 100% 54%;
+    --secondary-foreground: 214 20% 18%;
 
-    --accent: 210 70% 40%;
-    --accent-foreground: 0 0% 100%;
+    --muted: 215 25% 93%;
+    --muted-foreground: 215 21% 42%;
 
-    --muted: 210 15% 85%;
-    --muted-foreground: 210 12% 50%;
+    --accent: 45 100% 60%;
+    --accent-foreground: 214 20% 18%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 210 20% 90%;
-    --input: 210 20% 90%;
-    --ring: 210 60% 30%;
+    --border: 214 28% 88%;
+    --input: 214 28% 88%;
+    --ring: 190 100% 40%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
 
-    /* Corporate Colors */
-    --dark-blue: 210 60% 20%;
-    --navy: 210 70% 15%;
-    --slate: 210 20% 70%;
-    --gray-light: 210 15% 92%;
-    --white: 0 0% 100%;
-    
-    /* Gradients - Professional */
-    --gradient-hero: linear-gradient(135deg, hsl(210 60% 20%) 0%, hsl(210 60% 30%) 100%);
-    --gradient-primary: linear-gradient(135deg, hsl(210 60% 30%), hsl(210 50% 40%));
-    --gradient-accent: linear-gradient(135deg, hsl(210 70% 40%), hsl(210 60% 50%));
-    
-    /* Shadows - Professional */
-    --shadow-sm: 0 2px 8px hsl(210 60% 20% / 0.08);
-    --shadow-md: 0 4px 16px hsl(210 60% 20% / 0.12);
-    --shadow-lg: 0 8px 32px hsl(210 60% 20% / 0.16);
-    --shadow-elevated: 0 12px 48px hsl(210 60% 20% / 0.2);
+    --navy: 214 42% 14%;
+    --navy-light: 214 34% 22%;
+    --teal: 190 100% 40%;
+    --teal-light: 190 100% 60%;
+    --teal-glow: 190 100% 68%;
+    --gold: 45 100% 60%;
+    --surface-glass: 214 95% 98%;
+    --warm: 40 90% 96%;
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 210 40% 18%;
-    --sidebar-primary: 210 60% 30%;
+    --gradient-hero: linear-gradient(135deg, hsl(214 42% 14%) 0%, hsl(190 100% 40%) 38%, hsl(214 60% 97%) 100%);
+    --gradient-teal: linear-gradient(135deg, hsl(190 100% 40%), hsl(190 90% 58%));
+    --gradient-gold: linear-gradient(135deg, hsl(45 100% 60%), hsl(40 90% 55%));
+    --gradient-card: linear-gradient(180deg, hsl(214 95% 99% / 0.95), hsl(214 95% 99% / 0.8));
+    --shadow-card: 0 4px 30px hsl(214 42% 14% / 0.08);
+    --shadow-elevated: 0 20px 60px hsl(214 42% 14% / 0.16);
+    --shadow-glow: 0 0 40px hsl(190 100% 40% / 0.16);
+
+    --sidebar-background: 214 95% 98%;
+    --sidebar-foreground: 214 20% 18%;
+    --sidebar-primary: 214 20% 18%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 210 15% 92%;
-    --sidebar-accent-foreground: 210 40% 18%;
-    --sidebar-border: 210 20% 90%;
-    --sidebar-ring: 210 60% 30%;
+    --sidebar-accent: 214 95% 98%;
+    --sidebar-accent-foreground: 214 20% 18%;
+    --sidebar-border: 214 28% 88%;
+    --sidebar-ring: 190 100% 40%;
   }
 }
 
@@ -85,52 +83,55 @@
     background: var(--gradient-hero);
   }
 
-  .gradient-primary {
-    background: var(--gradient-primary);
+  .gradient-teal {
+    background: var(--gradient-teal);
   }
 
-  .gradient-accent {
-    background: var(--gradient-accent);
+  .gradient-gold {
+    background: var(--gradient-gold);
   }
 
   .glass-card {
-    background: hsl(0 0% 100% / 0.95);
-    backdrop-filter: blur(12px);
+    background: hsl(var(--surface-glass) / 0.8);
+    backdrop-filter: blur(20px);
     border: 1px solid hsl(var(--border));
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow-card);
   }
 
   .glass-dark {
-    background: hsl(210 60% 20% / 0.75);
-    backdrop-filter: blur(16px);
-    border: 1px solid hsl(210 60% 30% / 0.2);
+    background: hsl(var(--navy) / 0.55);
+    backdrop-filter: blur(24px);
+    border: 1px solid hsl(var(--teal-light) / 0.15);
   }
 
   .bg-surface-glass {
-    background-color: hsl(var(--background));
+    background-color: hsl(var(--surface-glass));
   }
 
   .text-gradient {
-    background: var(--gradient-primary);
+    background: var(--gradient-teal);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
-  .shadow-sm {
-    box-shadow: var(--shadow-sm);
-  }
-
-  .shadow-md {
-    box-shadow: var(--shadow-md);
-  }
-
-  .shadow-lg {
-    box-shadow: var(--shadow-lg);
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
   .shadow-elevated {
     box-shadow: var(--shadow-elevated);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .bg-warm {
+    background-color: hsl(var(--warm));
   }
 
   .line-clamp-3 {
@@ -138,51 +139,5 @@
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
-  }
-
-  /* Professional Transitions */
-  .transition-smooth {
-    transition: all 0.3s ease-in-out;
-  }
-
-  .transition-fast {
-    transition: all 0.2s ease;
-  }
-
-  /* Professional Hover Effects */
-  .hover-lift {
-    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-
-  .hover-lift:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-lg);
-  }
-
-  .hover-shadow {
-    transition: box-shadow 0.3s ease;
-  }
-
-  .hover-shadow:hover {
-    box-shadow: var(--shadow-elevated);
-  }
-
-  /* Border Styles */
-  .border-bottom-primary {
-    border-bottom: 3px solid hsl(var(--primary));
-  }
-
-  .border-top-accent {
-    position: relative;
-  }
-
-  .border-top-accent::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--accent)));
   }
 }

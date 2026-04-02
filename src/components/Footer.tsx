@@ -1,112 +1,102 @@
-import { Mail, Phone, MapPin, Linkedin, Twitter, Instagram } from "lucide-react";
-import { motion } from "framer-motion";
+import { Mail, Phone, MapPin } from "lucide-react";
 
 const Footer = () => {
   return (
-    <footer className="relative bg-navy text-white overflow-hidden">
-      {/* Main Footer */}
-      <div className="container mx-auto px-6 py-16 relative z-10">
-        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
-          {/* Brand Column */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="lg:col-span-2"
-          >
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-10 h-10 rounded-lg gradient-primary flex items-center justify-center">
-                <span className="text-white font-heading font-bold">CS</span>
+    <footer className="bg-navy text-white relative overflow-hidden">
+      {/* Main footer */}
+      <div className="container mx-auto px-6 py-16">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+          {/* Brand */}
+          <div className="lg:col-span-1">
+            <div className="flex items-center gap-3 mb-5">
+              <div className="w-10 h-10 rounded-xl bg-teal-light flex items-center justify-center shadow-glow">
+                <span className="text-navy font-heading font-bold text-lg">CS</span>
               </div>
-              <span className="font-heading font-bold text-lg">ZATA</span>
+              <div>
+                <span className="text-white font-heading font-semibold block leading-tight">
+                  Compliance Solutions
+                </span>
+                <span className="text-teal-glow text-[10px] tracking-[0.2em] uppercase">
+                  Consultoria & Outsourcing
+                </span>
+              </div>
             </div>
-            <p className="text-white/60 text-sm leading-relaxed">
-              Soluções profissionais de compliance, certificação e consultoria corporativa para empresas em crescimento.
+            <p className="text-white/70 text-sm leading-relaxed">
+              Soluções integradas e sustentáveis que agregam valor e promovem a inovação.
             </p>
-          </motion.div>
+          </div>
 
-          {/* Navigation */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-          >
-            <h4 className="text-white font-heading font-bold text-sm mb-4 uppercase tracking-wider">Navegação</h4>
-            <div className="flex flex-col gap-2">
-              {["Início", "Serviços", "Sobre", "Contacto"].map((link) => (
-                <a key={link} href="/" className="text-white/60 hover:text-white transition-smooth text-sm">
-                  {link}
+          {/* Links */}
+          <div>
+            <h4 className="text-white font-heading font-semibold text-sm mb-5 uppercase tracking-wider">
+              Navegação
+            </h4>
+            <div className="flex flex-col gap-3">
+              {[
+                { label: "Início", href: "#inicio" },
+                { label: "Serviços", href: "#servicos" },
+                { label: "Sobre Nós", href: "#about-us" },
+                { label: "Contactos", href: "#contactos" },
+              ].map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  className="text-white/70 hover:text-teal-light transition-colors text-sm"
+                >
+                  {link.label}
                 </a>
               ))}
             </div>
-          </motion.div>
+          </div>
 
           {/* Services */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-          >
-            <h4 className="text-white font-heading font-bold text-sm mb-4 uppercase tracking-wider">Serviços</h4>
-            <div className="flex flex-col gap-2">
-              {["Normas ISO", "Consultoria", "Auditoria", "Formação"].map((s) => (
-                <a key={s} href="/" className="text-white/60 hover:text-white transition-smooth text-sm">
+          <div>
+            <h4 className="text-white font-heading font-semibold text-sm mb-5 uppercase tracking-wider">
+              Serviços
+            </h4>
+            <div className="flex flex-col gap-3">
+              {["Certificação ISO", "Formação Corporativa", "Auditoria Interna", "Consultoria IT"].map((s) => (
+                <a key={s} href="#servicos" className="text-white/70 hover:text-teal-light transition-colors text-sm">
                   {s}
                 </a>
               ))}
             </div>
-          </motion.div>
+          </div>
 
           {/* Contact */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3 }}
-          >
-            <h4 className="text-white font-heading font-bold text-sm mb-4 uppercase tracking-wider">Contacto</h4>
-            <div className="flex flex-col gap-3 text-sm">
-              <a href="tel:+258846247037" className="text-white/60 hover:text-white transition-smooth flex items-center gap-2">
-                <Phone size={14} />
-                +258 846 247 037
-              </a>
-              <a href="mailto:info@compliancesolutions.co.mz" className="text-white/60 hover:text-white transition-smooth flex items-center gap-2 break-all">
-                <Mail size={14} />
-                info@compliancesolutions.co.mz
-              </a>
+          <div>
+            <h4 className="text-white font-heading font-semibold text-sm mb-5 uppercase tracking-wider">
+              Contacto
+            </h4>
+            <div className="flex flex-col gap-4">
+              <div className="flex items-start gap-3">
+                <MapPin className="text-teal-light shrink-0 mt-0.5" size={15} />
+                <span className="text-white/70 text-sm">Rua Timor Leste n.° 58, 4° andar</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <Mail className="text-teal-light shrink-0" size={15} />
+                <span className="text-white/70 text-sm">info@compliancesolutions.co.mz</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <Phone className="text-teal-light shrink-0" size={15} />
+                <span className="text-white/70 text-sm">+258 846 247 037</span>
+              </div>
             </div>
-          </motion.div>
-        </div>
-
-        {/* Divider */}
-        <div className="h-px bg-white/10 mb-6" />
-
-        {/* Bottom Bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 text-white/50 text-xs">
-          <p>© {new Date().getFullYear()} ZATA - Compliance Solutions. Todos os direitos reservados.</p>
-          <div className="flex gap-4">
-            {[
-              { icon: Linkedin, label: "LinkedIn" },
-              { icon: Twitter, label: "Twitter" },
-              { icon: Instagram, label: "Instagram" },
-            ].map(({ icon: Icon, label }) => (
-              <a
-                key={label}
-                href="/"
-                aria-label={label}
-                className="w-8 h-8 rounded border border-white/20 flex items-center justify-center text-white/60 hover:text-white hover:border-white/40 transition-smooth"
-              >
-                <Icon size={14} />
-              </a>
-            ))}
           </div>
         </div>
       </div>
 
-      {/* Top Border Accent */}
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-primary" />
+      {/* Bottom bar */}
+      <div className="border-t border-white/10">
+        <div className="container mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p className="text-white/60 text-xs">
+            © {new Date().getFullYear()} Compliance Solutions Lda. Todos os direitos reservados.
+          </p>
+          <p className="text-white/60 text-xs">
+            Maputo, Moçambique
+          </p>
+        </div>
+      </div>
     </footer>
   );
 };

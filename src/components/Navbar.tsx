@@ -25,10 +25,10 @@ const Navbar = () => {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "bg-navy/95 backdrop-blur-md shadow-md border-b border-slate-200/20 py-3"
-          : "bg-navy/80 backdrop-blur-sm py-4 border-b border-transparent"
+          ? "bg-navy/40 backdrop-blur-xl shadow-lg py-3"
+          : "bg-transparent backdrop-blur-md py-6"
       }`}
     >
       <div className="w-full max-w-7xl mx-auto px-6">
@@ -36,29 +36,33 @@ const Navbar = () => {
           {/* Logo */}
           <motion.a
             href="#inicio"
-            className="flex items-center gap-2 group"
+            className="absolute left-1/2 transform -translate-x-1/2 md:relative md:translate-x-0 md:left-0 flex items-center gap-3 group"
             whileHover={{ scale: 1.05 }}
           >
-            <div className="w-9 h-9 rounded-lg gradient-primary flex items-center justify-center">
-              <span className="text-white font-heading font-bold text-sm">CS</span>
-            </div>
+            <img src={complianceLogo} alt="Compliance Solutions" className="h-11 w-11 object-contain rounded-xl shadow-glow" />
             <div className="hidden sm:block">
-              <span className="text-white font-heading font-bold text-base block leading-tight">ZATA</span>
-              <span className="text-slate-300 text-[9px] tracking-wider font-semibold">Compliance</span>
+              <span className="text-primary-foreground font-heading font-semibold text-lg leading-tight block">
+                Compliance Solutions
+              </span>
+              <span className="text-teal-glow text-[10px] font-body tracking-[0.2em] uppercase">
+                Consultoria & Outsourcing
+              </span>
             </div>
           </motion.a>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center justify-center flex-1">
-            <div className="flex items-center gap-1 rounded-lg bg-white/5 border border-white/10 px-2 py-1">
+            <div className="flex items-center gap-1 rounded-2xl bg-white/5 backdrop-blur-lg border border-white/10 hover:border-teal/30 px-2 py-1 transition-all duration-300">
               {navLinks.map((link) => (
                 <motion.a
                   key={link.href}
                   href={link.href}
-                  className="text-white/70 hover:text-white px-4 py-2 text-sm font-semibold rounded transition-smooth"
-                  whileHover={{ backgroundColor: "rgba(255,255,255,0.1)" }}
+                  className="text-primary-foreground/70 hover:text-primary-foreground px-5 py-2.5 rounded-xl hover:bg-white/10 transition-all text-sm font-semibold relative group"
+                  whileHover={{ y: -2 }}
+                  whileTap={{ y: 0 }}
                 >
                   {link.label}
+                  <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-0.5 bg-gradient-teal group-hover:w-4/5 transition-all duration-300 rounded-full"></span>
                 </motion.a>
               ))}
             </div>
@@ -67,17 +71,17 @@ const Navbar = () => {
           {/* CTA Button */}
           <motion.a
             href="#contactos"
-            className="hidden md:block ml-auto gradient-primary text-white px-6 py-2 rounded-lg text-sm font-semibold hover:shadow-md transition-smooth"
+            className="hidden md:block ml-auto gradient-teal text-primary-foreground px-7 py-2.5 rounded-xl text-sm font-semibold hover:shadow-glow transition-all duration-300"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            Contacte-nos
+            Fale Connosco
           </motion.a>
 
           {/* Mobile Menu Button */}
           <motion.button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden text-white p-2 rounded-lg hover:bg-white/10 transition-colors ml-auto"
+            className="md:hidden text-primary-foreground p-2 rounded-lg hover:bg-white/10 transition-colors ml-auto"
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
           >
@@ -89,30 +93,36 @@ const Navbar = () => {
         <AnimatePresence>
           {mobileOpen && (
             <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.2 }}
-              className="md:hidden bg-navy/95 rounded-lg border border-white/10 mt-4 overflow-hidden"
+              initial={{ opacity: 0, height: 0, marginTop: 0 }}
+              animate={{ opacity: 1, height: "auto", marginTop: 16 }}
+              exit={{ opacity: 0, height: 0, marginTop: 0 }}
+              transition={{ duration: 0.3 }}
+              className="md:hidden bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 overflow-hidden"
             >
               <div className="flex flex-col gap-2 p-4">
-                {navLinks.map((link) => (
-                  <a
+                {navLinks.map((link, index) => (
+                  <motion.a
                     key={link.href}
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
-                    className="text-white/70 hover:text-white px-4 py-2 text-sm font-semibold hover:bg-white/5 rounded transition-smooth"
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: index * 0.05 }}
+                    className="text-primary-foreground/70 hover:text-primary-foreground hover:bg-white/10 rounded-xl px-5 py-3 transition-all text-base font-semibold text-center"
                   >
                     {link.label}
-                  </a>
+                  </motion.a>
                 ))}
-                <a
+                <motion.a
                   href="#contactos"
                   onClick={() => setMobileOpen(false)}
-                  className="gradient-primary text-white px-4 py-2 rounded text-sm font-semibold text-center mt-2"
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: navLinks.length * 0.05 }}
+                  className="mt-2 gradient-teal text-primary-foreground px-6 py-3 rounded-xl text-sm font-semibold text-center hover:shadow-glow transition-all"
                 >
-                  Contacte-nos
-                </a>
+                  Fale Connosco
+                </motion.a>
               </div>
             </motion.div>
           )}

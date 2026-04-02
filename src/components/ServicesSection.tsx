@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Award, BookOpen, Search, Cog, Users, Monitor, Check } from "lucide-react";
+import { Award, BookOpen, Search, Cog, Users, Monitor, ArrowRight, Check } from "lucide-react";
 import aboutImage from "@/assets/formacao-operadores.png";
 import heroBg1 from "@/assets/certificacao de operadores.png";
 import heroBg2 from "@/assets/consultoria ambiental.png";
 import heroBg3 from "@/assets/normas iso.png";
 import certificacaoMaquinasImage from "@/assets/cert-maquinas.png";
 import formacaocorporativaImage from "@/assets/formacao corporativa.png";
+
 
 const services = [
   {
@@ -96,118 +97,106 @@ const ServicesSection = () => {
   const activeService = services[activeIndex];
 
   return (
-    <section id="servicos" className="relative overflow-hidden py-20 bg-white">
+    <section id="servicos" className="relative overflow-hidden py-28 bg-surface-glass">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-[radial-gradient(circle_at_top,_rgba(190,100%,40%,0.12),_transparent_55%)]" />
+      <div className="pointer-events-none absolute right-10 top-10 h-56 w-56 rounded-full bg-primary/10 blur-3xl" />
+      <div className="pointer-events-none absolute left-10 bottom-10 h-56 w-56 rounded-full bg-primary/10 blur-3xl" />
+
       <div className="container mx-auto px-6 relative z-10">
-        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6 }}
-          className="text-center max-w-3xl mx-auto mb-16"
+          transition={{ duration: 0.8 }}
+          className="text-center max-w-3xl mx-auto mb-14"
         >
-          <h2 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold text-navy mb-6 leading-tight">
-            Nossos Serviços
+          <span className="inline-flex items-center justify-center rounded-full border border-primary/20 bg-primary/10 px-4 py-2 text-sm font-semibold uppercase tracking-[0.3em] text-primary">
+            Nossos serviços
+          </span>
+          <h2 className="font-heading text-4xl sm:text-5xl lg:text-[3.6rem] font-bold text-primary mt-6 mb-4">
+            O que oferecemos
           </h2>
-          <p className="text-slate-600 max-w-2xl text-base sm:text-lg leading-relaxed font-body">
-            Soluções completas de consultoria, certificação e conformidade operacional para empresas de todos os segmentos.
+          <p className="mx-auto text-slate-600 max-w-2xl text-base sm:text-lg leading-relaxed">
+            Um portfólio focado em soluções reais, desenhado para aumentar eficiência, conformidade e crescimento.
           </p>
         </motion.div>
 
-        {/* Main Content Grid */}
-        <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-stretch">
-          {/* Featured Service Card */}
+        <div className="grid gap-10 lg:grid-cols-[1.6fr_0.9fr] lg:items-stretch">
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
+            initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6 }}
-            className="rounded-xl border border-slate-200 bg-white p-10 shadow-md hover:shadow-lg transition-smooth"
+            transition={{ duration: 0.8 }}
+            className="h-full rounded-[2.5rem] border border-slate-200 bg-white p-10 shadow-[0_40px_100px_-70px_rgba(15,79,124,0.18)]"
           >
-            {/* Service Header */}
-            <div className="flex items-start gap-4 mb-6 pb-6 border-b border-slate-100">
-              <div className="p-3 rounded-lg bg-slate-50">
-                <activeService.icon size={24} className="text-primary" />
-              </div>
-              <div>
-                <h3 className="font-heading text-2xl font-bold text-navy mb-1">
+            <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+              <div className="max-w-2xl">
+                <span className="inline-flex items-center rounded-full bg-primary/10 px-4 py-2 text-xs uppercase tracking-[0.35em] text-primary">
+                  Serviço em destaque
+                </span>
+                <h3 className="font-heading text-4xl text-slate-900 font-bold mt-6 mb-5">
                   {activeService.title}
                 </h3>
-                <p className="text-sm text-slate-500 uppercase tracking-wider">Serviço em destaque</p>
+                <p className="text-slate-600 leading-8 text-base sm:text-lg">
+                  {activeService.description}
+                </p>
               </div>
             </div>
 
-            {/* Description */}
-            <p className="text-slate-700 leading-7 text-base mb-8 font-body">
-              {activeService.description}
-            </p>
-
-            {/* Items */}
-            <div className="space-y-3 mb-10">
-              {activeService.items.map((item) => (
-                <div key={item} className="flex items-start gap-3">
-                  <div className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <Check size={12} className="text-primary" />
+            <div className="mt-10 grid gap-6 lg:grid-cols-[1.1fr_1fr] items-start">
+              <div className="grid gap-4">
+                {activeService.items.map((item) => (
+                  <div key={item} className="rounded-[1.5rem] border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600 shadow-sm">
+                    {item}
                   </div>
-                  <span className="text-slate-700 text-sm leading-6">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            {/* Image */}
-            <div className="relative rounded-lg overflow-hidden bg-slate-100 h-64">
-              <img
-                src={activeService.image}
-                alt={activeService.title}
-                className={`w-full h-full object-cover transition-all duration-500 ${
-                  imageHovered ? "scale-100 brightness-100" : "scale-110 brightness-75"
-                }`}
-                onMouseEnter={() => setImageHovered(true)}
-                onMouseLeave={() => setImageHovered(false)}
-              />
+                ))}
+              </div>
+              <div className="relative overflow-hidden rounded-[2rem] border border-slate-200 bg-slate-100">
+                <img
+                  src={activeService.image}
+                  alt={activeService.title}
+                  className={`h-full min-h-[320px] w-full object-cover object-center transition-all duration-500 ease-out ${
+                    imageHovered ? "scale-100 brightness-100" : "scale-110 brightness-75"
+                  }`}
+                  onMouseEnter={() => setImageHovered(true)}
+                  onMouseLeave={() => setImageHovered(false)}
+                />
+                <div
+                  className={`pointer-events-none absolute inset-0 bg-navy transition-opacity duration-500 ${
+                    imageHovered ? "opacity-0" : "opacity-35"
+                  }`}
+                />
+              </div>
             </div>
           </motion.div>
 
-          {/* Services List */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
+            initial={{ opacity: 0, x: 24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6 }}
-            className="space-y-3"
+            transition={{ duration: 0.8 }}
+            className="space-y-4"
           >
             {services.map((service, index) => (
-              <motion.button
+              <button
                 key={service.id}
                 type="button"
                 onClick={() => setActiveIndex(index)}
-                whileHover={{ x: 4 }}
-                className={`w-full rounded-lg px-6 py-4 text-left transition-smooth border ${
+                className={`w-full rounded-[1.75rem] border px-5 py-5 text-left transition duration-300 ${
                   activeIndex === index
-                    ? "bg-primary/5 border-primary shadow-md"
-                    : "bg-white border-slate-200 hover:border-slate-300"
+                    ? "border-primary/20 bg-primary/10 text-primary shadow-[0_20px_60px_-40px_rgba(19,158,164,0.28)]"
+                    : "border-slate-200 bg-white hover:border-primary/30"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <div
-                    className={`p-2 rounded-lg ${
-                      activeIndex === index ? "bg-primary/10" : "bg-slate-100"
-                    }`}
-                  >
-                    <service.icon
-                      size={20}
-                      className={activeIndex === index ? "text-primary" : "text-slate-600"}
-                    />
+                  <div className="flex h-12 w-12 items-center justify-center rounded-3xl bg-primary/10 text-primary shadow-sm">
+                    <service.icon size={20} />
                   </div>
-                  <h5
-                    className={`text-sm font-bold leading-snug ${
-                      activeIndex === index ? "text-primary" : "text-slate-900"
-                    }`}
-                  >
-                    {service.title}
-                  </h5>
+                  <div>
+                    <h5 className="text-base font-semibold text-slate-900">{service.title}</h5>
+                  </div>
                 </div>
-              </motion.button>
+              </button>
             ))}
           </motion.div>
         </div>
